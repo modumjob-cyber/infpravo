@@ -1,17 +1,126 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Информационное право — тест</title><style>
-:root{--bg:#fff;--fg:#1c1c1e;--mu:#6b6b70;--card:#f3f4f7;--bd:#d8dae0;--ac:#1f3a8a;--ok:#1e8e3e;--okb:#e3f4e8;--no:#c5221f;--nob:#fce8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17181c;--fg:#ececf0;--mu:#9a9aa3;--card:#23252b;--bd:#3a3d45;--ac:#7c9cff;--okb:#17331f;--nob:#3a1b1a;--ok:#5bd37b;--no:#ff7b72;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
-#app{max-width:680px;margin:0 auto;padding:16px}
-h1{font-size:22px}h2{font-size:18px;margin:14px 0 6px}.h{color:var(--mu);margin:0 0 10px;font-size:14px}
-.bar{color:var(--mu);font-size:14px}.pr{height:6px;background:var(--card);border-radius:3px;margin:6px 0}.pr i{display:block;height:100%;background:var(--ac);border-radius:3px}
-.op{display:flex;gap:10px;padding:12px;margin:8px 0;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);cursor:pointer}
-.op b{min-width:20px;color:var(--mu)}.op.sel{border-color:var(--ac)}.op.right{border-color:var(--ok);background:var(--okb)}.op.wrong{border-color:var(--no);background:var(--nob)}
-button{font:inherit;padding:13px 18px;border:0;border-radius:10px;background:var(--ac);color:#fff;width:100%;margin:6px 0;cursor:pointer}button.s{background:var(--card);color:var(--fg);border:1px solid var(--bd)}
-.msg{padding:10px;border-radius:8px;margin:8px 0}.msg.g{background:var(--okb);color:var(--ok)}.msg.r{background:var(--nob);color:var(--no)}
-.big{font-size:44px;font-weight:700;text-align:center;margin:10px 0}.mi{border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0;background:var(--card)}.mi p{margin:6px 0}.g{color:var(--ok)}.r{color:var(--no)}
-label{display:block;margin:10px 0}
-</style></head><body><div id="app"></div><script>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0c18">
+<title>Информационное право</title>
+<style>
+:root{
+  --fg:#fff;--fg2:rgba(235,235,245,.72);--fg3:rgba(235,235,245,.42);
+  --g1:rgba(255,255,255,.10);--g2:rgba(255,255,255,.16);--gl:rgba(255,255,255,.18);
+  --blue:#0a84ff;--green:#30d158;--red:#ff453a;--yellow:#ffd60a;
+  --shadow:0 12px 40px rgba(0,0,0,.28);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme=dark]){
+    --fg:#111;--fg2:rgba(20,20,30,.72);--fg3:rgba(20,20,30,.45);
+    --g1:rgba(255,255,255,.55);--g2:rgba(255,255,255,.75);--gl:rgba(255,255,255,.9);
+    --shadow:0 12px 40px rgba(60,70,140,.18);color-scheme:light;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+  color:var(--fg);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 620px at 0% -5%,rgba(72,70,150,.28) 0%,transparent 60%),
+    radial-gradient(760px 560px at 105% 8%,rgba(120,40,60,.22) 0%,transparent 55%),
+    radial-gradient(900px 700px at 50% 115%,rgba(30,70,130,.30) 0%,transparent 60%),
+    #0b0d16;
+  background-attachment:fixed;min-height:100vh;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+@media (prefers-color-scheme: light){
+  body:not([data-theme=dark]){background:
+    radial-gradient(900px 620px at 0% -5%,rgba(190,188,235,.45) 0%,transparent 60%),
+    radial-gradient(760px 560px at 105% 8%,rgba(235,200,210,.4) 0%,transparent 55%),
+    radial-gradient(900px 700px at 50% 115%,rgba(195,220,240,.45) 0%,transparent 60%),
+    #eceef5}
+}
+#app{max-width:680px;margin:0 auto;padding:0 16px 120px}
+.glass{background:var(--g1);border:1px solid var(--gl);border-radius:24px;
+  -webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--shadow)}
+.nav{position:sticky;top:0;z-index:20;margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;
+  display:flex;align-items:center;gap:10px;min-height:56px;
+  background:rgba(20,22,40,.35);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);
+  border-bottom:1px solid var(--gl)}
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]) .nav{background:rgba(255,255,255,.45)}}
+.nav .t{flex:1;text-align:center;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:0;width:38px;height:38px;border-radius:50%;background:var(--g2);color:var(--fg);font-size:18px;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);flex:none;display:flex;align-items:center;justify-content:center}
+.ib:active{transform:scale(.92)}
+h1{font-size:34px;font-weight:700;letter-spacing:-.6px;margin:26px 4px 4px}
+.sub{color:var(--fg2);font-size:15px;margin:0 4px 18px;line-height:1.4}
+.pill{border:0;cursor:pointer;font:inherit;font-size:17px;font-weight:600;color:#fff;width:100%;padding:16px 20px;border-radius:18px;
+  background:linear-gradient(180deg,#3b72b8,#2d5f9e);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.25);margin:10px 0;transition:transform .15s}
+.pill:active{transform:scale(.98)}
+.pill.sec{background:var(--g2);color:var(--fg);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.12)}
+.pill:disabled{opacity:.4;cursor:default}
+.row{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;font-size:16px}
+.row+.row{border-top:1px solid var(--gl)}
+.sw{position:relative;width:51px;height:31px;border-radius:16px;background:rgba(120,120,128,.35);transition:.25s;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:.25s}
+.sw.on{background:var(--green)}.sw.on::after{transform:translateX(20px)}
+input[type=checkbox]{display:none}
+.bar{height:6px;border-radius:6px;background:var(--g2);overflow:hidden;margin:4px 4px 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7fa8d6,#4f7fb8);border-radius:6px;transition:width .4s ease}
+.meta{display:flex;justify-content:space-between;color:var(--fg2);font-size:14px;margin:0 6px 14px}
+.qcard{padding:22px 20px 14px;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.2px;padding:5px 10px;border-radius:999px;background:rgba(100,140,190,.18);color:#9dbbe0;margin-bottom:12px}
+.badge.m{background:rgba(200,170,60,.14);color:#d8c173}
+.q{font-size:19px;font-weight:600;line-height:1.38;letter-spacing:-.2px;margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px 14px;margin:9px 0;border-radius:18px;background:var(--g1);
+  border:1.5px solid var(--gl);font-size:16px;line-height:1.42;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.opt:active{transform:scale(.985)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--fg3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--fg2);margin-top:-2px;transition:.2s}
+.opt.multi .k{border-radius:8px}
+.opt.sel{border-color:#6f9bd1;background:rgba(100,140,190,.14)}
+.opt.sel .k{background:#6f9bd1;border-color:#6f9bd1;color:#0b0d16}
+.opt.right{border-color:rgba(90,170,120,.7);background:rgba(90,170,120,.13)}
+.opt.right .k{background:#5aaa78;border-color:#5aaa78;color:#06210f}
+.opt.wrong{border-color:rgba(190,100,100,.7);background:rgba(190,100,100,.13)}
+.opt.wrong .k{background:#b96464;border-color:#b96464;color:#fff}
+.opt.dim{opacity:.55}
+.msg{margin-top:12px;padding:13px 16px;border-radius:16px;font-size:15px;font-weight:500;line-height:1.4}
+.msg.g{background:rgba(90,170,120,.13);color:#8fcfa4}
+.msg.r{background:rgba(190,100,100,.13);color:#e0a0a0}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:15;
+  -webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);background:rgba(20,22,40,.3);border-top:1px solid var(--gl)}
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]) .foot{background:rgba(255,255,255,.5)}}
+.foot .pill{margin:0;max-width:680px;margin:0 auto;display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px 2px 6px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--gl);background:var(--g1);color:var(--fg2);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip.on{background:#d9dce6;color:var(--bg-ink,#0a0c18);border-color:transparent}
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]) .chip.on{color:#fff}}
+.search{width:100%;border:0;outline:0;border-radius:14px;padding:12px 16px 12px 40px;font:inherit;font-size:16px;color:var(--fg);
+  background:var(--g2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' fill='none' stroke='%23999' stroke-width='2.2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 13px 50%;margin:10px 0 0}
+.search::placeholder{color:var(--fg3)}
+.cnt{color:var(--fg3);font-size:13px;margin:12px 6px 4px}
+.item{padding:20px 20px 16px;margin:14px 0}
+.num{display:inline-flex;min-width:30px;height:30px;padding:0 9px;border-radius:15px;align-items:center;justify-content:center;background:var(--g2);font-size:13px;font-weight:700;color:var(--fg2);margin-bottom:10px}
+.ans{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:7px 0;border-radius:14px;background:var(--g1);font-size:15px;line-height:1.4;color:var(--fg2)}
+.ans b{flex:none;width:24px;height:24px;border-radius:50%;background:#5aaa78;color:#06210f;display:flex;align-items:center;justify-content:center;font-size:12px}
+.ans.no{opacity:.6}.ans.no b{background:var(--g2);color:var(--fg2)}
+.tag{font-size:12px;color:var(--fg3);margin-top:8px;display:block}
+.ring{width:190px;height:190px;margin:26px auto 6px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .v b{font-size:44px;font-weight:700;letter-spacing:-1px}
+.ring .v span{color:var(--fg2);font-size:14px}
+.mi{padding:18px 18px 12px;margin:12px 0}
+.mi .q{font-size:16px;margin-bottom:10px}
+.mi p{margin:6px 0;font-size:15px;line-height:1.4}
+.mi .you{color:#e0a0a0}.mi .rt{color:#8fcfa4}
+.empty{text-align:center;color:var(--fg3);padding:40px 0;display:none}
+.top{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;display:none;border:0;cursor:pointer;
+  font-size:20px;color:var(--fg);background:var(--g2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.top.show{display:block}
+</style></head><body>
+<div id="app"></div>
+<script>
 const E=["области экономики, науки и техники","области внешней политики и экономики","разведывательной и контрразведывательной области","военной области"];
 const P=["установление путем экспертной оценки целесообразности засекречивания конкретных сведений, вероятных экономических и иных последствий этого акта исходя из баланса жизненно важных интересов государства, общества и граждан","соответствие засекречиваемых сведений положениям законодательства РФ о государственной тайне","определение размеров ущерба, который может быть нанесен безопасности РФ вследствие распространения сведений, составляющих государственную тайну","установление ограничений на распространение этих сведений с момента их получения (разработки) или заблаговременно"];
 const W="о численности, о составе работников, о системе оплаты труда, об условиях труда, в том числе об охране труда, о показателях производственного травматизма и профессиональной заболеваемости, и о наличии свободных рабочих мест";
@@ -64,27 +173,191 @@ const Q=[
 ["В соответствии с ФЗ «О персональных данных» понятие «блокирование персональных данных» определяется как:",D,[3]],
 ["Согласие на обработку персональных данных может быть предоставлено субъектом персональных данных:",["исключительно в письменной форме","исключительно в электронной форме","исключительно в устной форме","в любой позволяющей подтвердить факт его получения форме"],[3]],
 ["В случае недееспособности субъекта персональных данных согласие на обработку его персональных данных:",["не требуется","дает орган опеки и попечительства","дает законный представитель","дает сам субъект персональных данных"],[2]],
-["К принципам обработки персональных данных относятся:",["точности и достаточности","законности и справедливости","добровольности и свободы выбора оператора","целесообразности и полноты"],[0,1]],
 ["Состав статьи 272 Уголовного кодекса РФ предусматривает ответственность за:",C,[1]],
 ["Состав статьи 274 Уголовного кодекса РФ предусматривает ответственность за:",C,[3]],
 ["Состав статьи 13.11 КоАП РФ предусматривает ответственность за:",["пропаганду нетрадиционных сексуальных отношений и (или) предпочтений, смены пола либо отказа от деторождения","разглашение информации, доступ к которой ограничен федеральным законом, лицом, получившим доступ к такой информации в связи с исполнением служебных или профессиональных обязанностей","обработку персональных данных в случаях, не предусмотренных законодательством РФ в области персональных данных, либо обработку, несовместимую с целями сбора персональных данных",A[0]],[2]],
 ["Состав статьи 19.7 КоАП РФ предусматривает ответственность за:",["пропаганду нетрадиционных сексуальных отношений и (или) предпочтений, смены пола либо отказа от деторождения","разглашение информации, доступ к которой ограничен федеральным законом, лицом, получившим доступ к такой информации в связи с исполнением служебных или профессиональных обязанностей","обработку персональных данных в случаях, не предусмотренных законодательством РФ в области персональных данных, либо обработку, несовместимую с целями сбора персональных данных",A[0]],[3]]
 ];
-const app=document.getElementById('app'),L='abcd';let mode,ord,i,ans,sel,chk;
+const NEW=[
+["К проблемам информационного общества как факторам формирования информационного права относится:",["развитие нового класса наукоемких (высоких) информационных технологий","развитие глобального информационного общества","углубление информационного противоборства","массовая информатизация в обществе"],[2]],
+["Объектом науки информационного права является:",["базовые знания о правовом обеспечении информационной сферы","модель решения проблем правового статуса субъектов информационной сферы","знания и умения по вопросам комплексной природы и содержания информационно-правовых норм","закономерности формирования, совершенствования и применения информационного законодательства"],[3]],
+["Предметом учебной дисциплины информационного права является:",["закономерности формирования методологических средств познания и правового обустройства информационной сферы","знания и умения по вопросам сущности информации как категории и объекта права","модель решения проблем защиты интересов личности, общества и государства в информационной сфере","элементарные знания о правовом обеспечении развития информационного общества"],[0]],
+["К общей части информационного права отнесены вопросы:",["правовой режим информации ограниченного доступа","правовой режим международного информационного обмена","источники и система информационного законодательства","структурные особенности и характеристика информационных правоотношений"],[2,3]],
+["К предметной сфере информационного права как отрасли права относятся:",["вопросы использования методов организационно-технического регулирования","формирование самостоятельного понятийного аппарата отрасли","правоотношения по поводу информатизации и деятельности по формированию и использованию информационной инфраструктуры","массовая информатизация в обществе"],[2]],
+["К конституционным принципам информационного права относятся:",["принцип уважения прав человека","принцип свободы информации","принцип неприкосновенности собственности","принцип баланса интересов личности общества и государства в информационной сфере"],[0,1]],
+["К отраслевым принципам информационного права относятся:",["принцип уважения прав человека","принцип свободы договора","принцип открытости информации","принцип технологической обусловленности"],[3]],
+["К основным (определяющим информационные права и свободы) информационным нормам Конституции РФ относятся:",["право свободно искать, получать, передавать, производить и распространять информацию (п. 4 ст. 29)","право не быть принужденным к выражению своих мнений и убеждений и отказу от них (п. 3 ст. 29)","режим государственного языка и государственных языков республик (пп. 1, 2 ст. 68)","право на доступ к информации, непосредственно затрагивающей права и свободы индивида (п. 2 ст. 24)"],[0,3]],
+["К обеспечивающим осуществление информационных прав нормам Конституции РФ относятся:",["право не быть принужденным к выражению своих мнений и убеждений и отказу от них (п. 3 ст. 29)","право обращаться лично и коллективно в государственные органы и органы местного самоуправления (ст. 33)","право на тайну переписки, телефонных переговоров, почтовых, телеграфных и иных сообщений (п. 2 ст. 23)","свобода литературного, художественного, научного, технического и других видов творчества, преподавания (п. 1 ст. 44)"],[1,3]],
+["К базовым законам информационного права относятся:",["Гражданский кодекс РФ","Закон РФ «О связи»","ФЗ «О кредитных историях»","ФЗ «Об информации, информационных технологиях и о защите информации»"],[1,3]],
+["К специальным законам информационного права относятся:",["ФЗ «Об обеспечении доступа к информации о деятельности судов в Российской Федерации»","Закон РФ «О средствах массовой информации»","ФЗ «О персональных данных»","ФЗ «О государственной дактилоскопической регистрации в Российской Федерации»"],[0,1]],
+["В соответствии с ФЗ «Об информации…» лицо, осуществляющее деятельность по предоставлению вычислительной мощности для размещения информации в информационной системе, постоянно подключенной к сети «Интернет», — это:",["оператор информационной системы","владелец сайта в сети «Интернет»","провайдер хостинга","обладатель информации"],[2]],
+["В соответствии с ФЗ «Об информации…» обладатель информации — это:",["лицо, самостоятельно создавшее информацию либо получившее на основании закона или договора право разрешать или ограничивать доступ к информации, определяемой по каким-либо признакам","лицо, оказывающее услуги по предоставлению вычислительной мощности для размещения информации в информационной системе, постоянно подключенной к сети «Интернет»","лицо, самостоятельно и по своему усмотрению определяющее порядок использования сайта в сети «Интернет», в том числе порядок размещения информации на таком сайте","гражданин или юридическое лицо, осуществляющие деятельность по эксплуатации информационной системы, в том числе по обработке информации, содержащейся в ее базах данных"],[0]],
+["В соответствии с Законом РФ «О государственной тайне» государственная тайна — это:",["реквизиты, свидетельствующие о степени секретности сведений, проставляемые на самом носителе и (или) в сопроводительной документации на него","защищаемые государством сведения, распространение которых может нанести ущерб безопасности Российской Федерации","защищаемые государством сведения в области его военной, внешнеполитической, экономической, разведывательной, контрразведывательной и оперативно-розыскной деятельности, распространение которых может нанести ущерб безопасности Российской Федерации","материальные объекты, в том числе физические поля, в которых сведения, составляющие государственную тайну, находят свое отображение"],[1]],
+["Правительство Российской Федерации в области отнесения сведений к государственной тайне и их защиты осуществляет:",["определение полномочий должностных лиц по обеспечению защиты государственной тайны в аппарате Правительства Российской Федерации","заключение международных договоров Российской Федерации о совместном использовании и защите сведений, составляющих государственную тайну","законодательное регулирование отношений в области государственной тайны","в пределах своей компетенции проведение проверочных мероприятий в отношении граждан, допускаемых к государственной тайне"],[0]],
+["Сведения о дислокации, назначении, степени готовности, защищенности режимных и особо важных объектов, об их проектировании, строительстве и эксплуатации, а также об отводе земель, недр и акваторий для этих объектов относятся к сведениям…",["области экономики, науки и техники","военной области","области внешней политики и экономики","разведывательной и контрразведывательной области"],[1]],
+["Сведения о запасах платины, металлов платиновой группы, природных алмазов в Государственном фонде драгоценных металлов и драгоценных камней Российской Федерации, Центральном банке Российской Федерации относятся к сведениям, составляющим…",["военной области","разведывательной и контрразведывательной области","области внешней политики и экономики","области экономики, науки и техники"],[3]],
+["Принцип своевременности отнесения сведений к государственной тайне и их засекречивания означает:",["установление ограничений на распространение этих сведений с момента их получения (разработки) или заблаговременно","определение размеров ущерба, который может быть нанесен безопасности Российской Федерации вследствие распространения сведений, составляющих государственную тайну","соответствие засекречиваемых сведений положениям законодательства Российской Федерации о государственной тайне","установление путем экспертной оценки целесообразности засекречивания конкретных сведений, вероятных экономических и иных последствий этого акта исходя из баланса жизненно важных интересов государства, общества и граждан"],[0]],
+["В соответствии с Законом «О государственной тайне» не подлежат отнесению к государственной тайне и засекречиванию сведения:",["о состоянии здоровья высших должностных лиц Российской Федерации","о системе президентской, правительственной, шифрованной, в том числе кодированной и засекреченной связи, о шифрах, о разработке, об изготовлении шифров и обеспечении ими, о методах и средствах анализа шифровальных средств и средств специальной защиты, об информационно-аналитических системах специального назначения","о методах и средствах защиты секретной информации","составляющие информацию о состоянии окружающей среды"],[0,3]],
+["В соответствии с ФЗ «О коммерческой тайне» не могут составлять коммерческую тайну сведения:",["сведения о способах осуществления профессиональной деятельности","об условиях конкурсов или аукционов по приватизации объектов государственной или муниципальной собственности","о размерах и структуре доходов некоммерческих организаций, о размерах и составе их имущества, об их расходах, численности и об оплате труда их работников, об использовании безвозмездного труда граждан в деятельности некоммерческой организации","о нарушениях законодательства Российской Федерации и фактах привлечения к ответственности за совершение этих нарушений"],[1,2,3]],
+["Меры по охране конфиденциальности информации, составляющей коммерческую тайну, признаются разумно достаточными, если:",["передача информации, составляющей коммерческую тайну, ее обладателем органам государственной власти осуществляется в целях выполнения их функций","исключается доступ к информации, составляющей коммерческую тайну, любых лиц без согласия ее обладателя","обладатель требует от лиц, получивших доступ к информации, составляющей коммерческую тайну, в результате действий, совершенных случайно или по ошибке, охраны конфиденциальности этой информации","обеспечивается возможность использования информации, составляющей коммерческую тайну, работниками и передачи ее контрагентам без нарушения режима коммерческой тайны"],[1,3]],
+["Налоговую тайну составляют:",["изобретения, секреты производства, ноу-хау, методы управления финансами, маркетингом, сохраняемые в интересах фирмы в тайне от конкурентов, полученные налоговым органом","сведения о сферах деятельности налоговых органов, доступ к которым ограничивается служебной необходимостью, а разглашение или утрата которых может нанести ущерб государству","сведения о нарушениях законодательства о налогах и сборах и мерах ответственности за эти нарушения","любые полученные налоговым органом сведения о налогоплательщике, плательщике страховых взносов"],[3]],
+["В соответствии с ФЗ «О персональных данных» понятие «распространение персональных данных» определяется как:",["временное прекращение обработки персональных данных (за исключением случаев, если обработка необходима для уточнения персональных данных)","действия, в результате которых становится невозможным без использования дополнительной информации определить принадлежность персональных данных конкретному субъекту персональных данных","действия, направленные на раскрытие персональных данных определенному лицу или определенному кругу лиц","действия, направленные на раскрытие персональных данных неопределенному кругу лиц"],[3]],
+["В случае недееспособности субъекта персональных данных согласие на обработку его персональных данных:",["дает орган опеки и попечительства","не требуется","дает сам субъект персональных данных","дает законный представитель"],[3]],
+["К принципам обработки персональных данных относятся:",["законность и справедливость","ограничение обработки достижением конкретных целей","добровольность и свобода выбора оператора","хранение данных без целей обработки"],[0,1]],
+["Состав статьи 272.1 Уголовного кодекса РФ предусматривает ответственность за:",["неправомерный доступ к охраняемой законом компьютерной информации, если это деяние повлекло уничтожение, блокирование, модификацию либо копирование компьютерной информации","нарушение правил эксплуатации средств хранения, обработки или передачи охраняемой компьютерной информации либо информационно-телекоммуникационных сетей, повлекшее уничтожение, блокирование, модификацию либо копирование компьютерной информации, причинившее крупный ущерб","незаконные использование и (или) передача (распространение, предоставление, доступ), сбор и (или) хранение компьютерной информации, содержащей персональные данные, полученной путем неправомерного доступа или иным незаконным путем"],[2]],
+["Состав статьи 6.21 КоАП РФ предусматривает ответственность за:",["пропаганду нетрадиционных сексуальных отношений и (или) предпочтений, смены пола либо отказа от деторождения, выразившаяся в распространении информации","непредставление или несвоевременное представление в государственный орган (должностному лицу) сведений (информации), представление которых предусмотрено законом и необходимо для осуществления этим органом (должностным лицом) его законной деятельности","разглашение информации, доступ к которой ограничен федеральным законом, лицом, получившим доступ к такой информации в связи с исполнением служебных или профессиональных обязанностей","обработку персональных данных в случаях, не предусмотренных законодательством РФ в области персональных данных, либо обработку, несовместимую с целями сбора персональных данных"],[0]]
+];
+NEW.forEach(n=>{if(!Q.some(x=>x[0]===n[0]&&x[1].length===n[1].length&&n[1].every(o=>x[1].includes(o))))Q.push(n)});
+
+const L='abcd';
+const $=id=>document.getElementById(id);
+const app=$('app');
 const ok=(s,c)=>s.length==c.length&&c.every(x=>s.includes(x));
-function home(){app.innerHTML=`<h1>Информационное право</h1><p class=h>${Q.length} вопросов. Где ответов несколько — отмечайте все верные; засчитывается только полностью верный ответ.</p><label><input type=checkbox id=sh checked> Перемешать вопросы</label><button onclick="go(0)">Экзамен — результат в конце</button><button class=s onclick="go(1)">С ответами сразу после каждого вопроса</button>`}
-function go(m){mode=m;ord=Q.map((_,k)=>k);if(document.getElementById('sh').checked)ord.sort(()=>Math.random()-.5);i=0;ans=[];show()}
-function show(){if(i>=ord.length)return end();const q=Q[ord[i]],c=q[2],m=c.length>1;sel=[];chk=false;
-app.innerHTML=`<div class=bar>Вопрос ${i+1} из ${ord.length}</div><div class=pr><i style="width:${i/ord.length*100}%"></i></div><h2>${q[0]}</h2><p class=h>${m?'Выберите несколько ответов':'Выберите один ответ'}</p><div id=o>${q[1].map((t,j)=>`<div class=op data-j=${j}><b>${L[j]}.</b><span>${t}</span></div>`).join('')}</div><div id=f></div><button id=b>${mode?'Проверить':(i==ord.length-1?'Завершить':'Далее')}</button>`;
-document.getElementById('o').onclick=e=>{if(chk)return;const d=e.target.closest('.op');if(!d)return;const j=+d.dataset.j;
-if(m){sel=sel.includes(j)?sel.filter(x=>x!=j):[...sel,j]}else sel=[j];
-document.querySelectorAll('.op').forEach((n,k)=>n.classList.toggle('sel',sel.includes(k)))};
-document.getElementById('b').onclick=()=>{if(mode&&!chk){if(!sel.length)return;chk=true;
-document.querySelectorAll('.op').forEach((n,k)=>{n.classList.remove('sel');if(c.includes(k))n.classList.add('right');else if(sel.includes(k))n.classList.add('wrong')});
-const g=ok(sel,c);document.getElementById('f').innerHTML=`<div class="msg ${g?'g':'r'}">${g?'Верно!':'Неверно. Правильный ответ: '+c.map(k=>L[k]).join(', ')}</div>`;
-ans[i]=sel;document.getElementById('b').textContent=i==ord.length-1?'Завершить':'Далее';return}
-if(!mode)ans[i]=sel;i++;show()}}
-function end(){let n=0,bad='';ord.forEach((k,x)=>{const q=Q[k],s=ans[x]||[];if(ok(s,q[2]))n++;else bad+=`<div class=mi><p><b>${q[0]}</b></p><p class=r>Ваш ответ: ${s.length?s.map(j=>L[j]+') '+q[1][j]).join('; '):'нет ответа'}</p><p class=g>Правильно: ${q[2].map(j=>L[j]+') '+q[1][j]).join('; ')}</p></div>`});
-app.innerHTML=`<h1>Результат</h1><div class=big>${n} из ${ord.length}</div><p class=h style="text-align:center">${Math.round(n/ord.length*100)}% верно</p><button onclick="home()">Пройти заново</button>${bad?'<h2>Ошибки и правильные ответы</h2>'+bad:'<p>Ошибок нет!</p>'}`}
+let mode=0,ord=[],i=0,ans=[],sel=[],chk=false,m=false,filt='all',shuffle=true;
+
+function home(){
+  document.body.dataset.theme=document.body.dataset.theme||'';
+  app.innerHTML=`
+  <div class="nav"><div class="t">Информационное право</div></div>
+  <h1>Тест</h1>
+  <p class="sub">${Q.length} вопросов. В вопросах с несколькими ответами засчитывается только полностью верный набор.</p>
+  <div class="glass">
+    <div class="row"><span>Перемешивать вопросы</span><div class="sw ${shuffle?'on':''}" onclick="toggleShuffle(this)"></div></div>
+  </div>
+  <div style="margin-top:18px">
+    <button class="pill" onclick="go(0)">Экзамен — результат в конце</button>
+    <button class="pill sec" onclick="go(1)">Тренировка — ответ после каждого</button>
+    <button class="pill sec" onclick="allAnswers()">Все вопросы с ответами</button>
+  </div>`;
+  scrollTo(0,0);
+}
+function toggleShuffle(el){shuffle=!shuffle;el.classList.toggle('on',shuffle)}
+
+function go(md){
+  mode=md;ord=Q.map((_,k)=>k);
+  if(shuffle)ord.sort(()=>Math.random()-.5);
+  i=0;ans=[];show();
+}
+
+function show(){
+  if(i>=ord.length)return end();
+  const q=Q[ord[i]],c=q[2];m=c.length>1;sel=[];chk=false;
+  const last=i==ord.length-1;
+  app.innerHTML=`
+  <div class="nav"><button class="ib" onclick="home()" aria-label="Назад">✕</button><div class="t">${i+1} / ${ord.length}</div><span style="width:38px"></span></div>
+  <div class="bar"><i style="width:${(i)/ord.length*100}%"></i></div>
+  <div class="glass qcard" id="card" key="${i}">
+    <span class="badge ${m?'m':''}">${m?'Несколько ответов':'Один ответ'}</span>
+    <p class="q">${q[0]}</p>
+    <div id="o">${q[1].map((t,j)=>`<div class="opt ${m?'multi':''}" data-j="${j}" onclick="pick(${j})"><span class="k">${m?(sel.includes(j)?'✓':L[j]):L[j]}</span><span>${t}</span></div>`).join('')}</div>
+    <div id="f"></div>
+  </div>
+  <div class="foot"><button class="pill" id="b" onclick="act()">${mode?'Проверить':(last?'Завершить':'Далее')}</button></div>`;
+  scrollTo(0,0);
+}
+
+function pick(j){
+  if(chk)return;
+  if(m){sel=sel.includes(j)?sel.filter(x=>x!=j):[...sel,j]}else sel=[j];
+  document.querySelectorAll('.opt').forEach((n,k)=>{
+    const on=sel.includes(k);
+    n.classList.toggle('sel',on);
+    if(m)n.querySelector('.k').textContent=on?'✓':L[k];
+  });
+}
+
+function act(){
+  const c=Q[ord[i]][2],last=i==ord.length-1;
+  if(mode&&!chk){
+    if(!sel.length)return;
+    chk=true;
+    document.querySelectorAll('.opt').forEach((n,k)=>{
+      n.classList.remove('sel');
+      if(c.includes(k))n.classList.add('right');
+      else if(sel.includes(k))n.classList.add('wrong');
+      else n.classList.add('dim');
+    });
+    const g=ok(sel,c);
+    $('f').innerHTML=`<div class="msg ${g?'g':'r'}">${g?'Верно!':'Неверно. Правильный ответ: '+c.map(k=>L[k]).join(', ')}</div>`;
+    ans[i]=sel;
+    $('b').textContent=last?'Завершить':'Далее';
+    return;
+  }
+  if(!mode)ans[i]=sel;
+  i++;show();
+}
+
+function end(){
+  let n=0,bad='';
+  ord.forEach((k,x)=>{
+    const q=Q[k],s=ans[x]||[];
+    if(ok(s,q[2]))n++;
+    else bad+=`<div class="glass mi"><p class="q">${q[0]}</p>
+      <p class="you">Ваш ответ: ${s.length?s.map(j=>L[j]+') '+q[1][j]).join('; '):'нет ответа'}</p>
+      <p class="rt">Правильно: ${q[2].map(j=>L[j]+') '+q[1][j]).join('; ')}</p></div>`;
+  });
+  const pct=Math.round(n/ord.length*100),C=2*Math.PI*84;
+  app.innerHTML=`
+  <div class="nav"><div class="t">Результат</div></div>
+  <div class="glass" style="padding:10px 20px 26px;text-align:center;margin-top:20px">
+    <div class="ring"><svg width="190" height="190" viewBox="0 0 190 190">
+      <circle cx="95" cy="95" r="84" fill="none" stroke="rgba(120,120,128,.25)" stroke-width="14"/>
+      <circle cx="95" cy="95" r="84" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round"
+        stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/>
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7fa8d6"/><stop offset="1" stop-color="#5aaa78"/></linearGradient></defs>
+    </svg><div class="v"><b>${n}</b><span>из ${ord.length} · ${pct}%</span></div></div>
+    <p class="sub" style="margin:0">${pct>=80?'Отличный результат!':pct>=60?'Неплохо, есть что повторить.':'Стоит повторить материал.'}</p>
+  </div>
+  <div style="margin-top:18px"><button class="pill" onclick="go(mode)">Пройти заново</button>
+  <button class="pill sec" onclick="home()">На главную</button></div>
+  ${bad?'<h1 style="font-size:24px;margin:28px 4px 0">Ошибки</h1>'+bad:'<div class="glass" style="padding:20px;text-align:center;margin-top:18px">Ошибок нет 🎉</div>'}`;
+  scrollTo(0,0);
+}
+
+function allAnswers(){
+  app.innerHTML=`
+  <div class="nav"><button class="ib" onclick="home()" aria-label="Назад">‹</button><div class="t">Ответы</div><span style="width:38px"></span></div>
+  <h1>Все вопросы</h1>
+  <p class="sub">Правильные варианты подсвечены зелёным.</p>
+  <input class="search" id="s" type="search" placeholder="Поиск" autocomplete="off">
+  <div class="chips">
+    <button class="chip on" data-f="all">Все</button>
+    <button class="chip" data-f="multi">Несколько</button>
+    <button class="chip" data-f="single">Один</button>
+  </div>
+  <div class="cnt" id="cnt"></div>
+  <div id="list"></div>
+  <div class="empty" id="empty">Ничего не найдено</div>
+  <button class="top" id="up">↑</button>`;
+  filt='all';
+  const s=$('s');
+  s.addEventListener('input',renderList);
+  document.querySelector('.chips').addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    filt=b.dataset.f;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
+    renderList();
+  });
+  $('up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+  addEventListener('scroll',()=>$('up')&&$('up').classList.toggle('show',scrollY>600));
+  renderList();scrollTo(0,0);
+}
+function renderList(){
+  const q=$('s').value.trim().toLowerCase();
+  let n=0,h='';
+  Q.forEach((x,k)=>{
+    const [stem,opts,cor]=x,multi=cor.length>1;
+    if(filt==='multi'&&!multi)return;
+    if(filt==='single'&&multi)return;
+    if(q&&!(stem+' '+opts.join(' ')).toLowerCase().includes(q))return;
+    n++;
+    h+=`<section class="glass item"><div class="num">${k+1}</div><p class="q" style="font-size:17px;margin:0 0 10px">${stem}</p>`+
+      opts.map((o,j)=>`<div class="ans ${cor.includes(j)?'':'no'}"><b>${cor.includes(j)?'✓':L[j]}</b><span>${o}</span></div>`).join('')+
+      `<span class="tag">${multi?'Несколько верных ответов':'Один верный ответ'}</span></section>`;
+  });
+  $('list').innerHTML=h;$('empty').style.display=n?'none':'block';
+  $('cnt').textContent='Показано: '+n+' из '+Q.length;
+}
+
 home();
 </script></body></html>
